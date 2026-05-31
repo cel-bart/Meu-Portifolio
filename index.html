@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#06B6D4',
+                        dark: '#0A1128',
+                        darker: '#0F172A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0A1128;
+            color: #F1F5F9;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(90deg, #3B82F6, #06B6D4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background: linear-gradient(90deg, #3B82F6, #06B6D4);
+            transition: width 0.3s ease;
+        }
+        /* Justificar todos os textos */
+        p, .text-slate-300, .text-slate-400, .text-slate-200 {
+        text-align: justify;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active::after {
+            width: 100%;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            left: -7.5px;
+            top: 0;
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #1E293B;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #3B82F6, #06B6D4);
+            transition: width 1s ease-in-out;
+        }
+        
+        .contact-input {
+            background-color: #1E293B;
+            border: 1px solid #334155;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #3B82F6, #06B6D4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, #2563EB, #0891B2);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Avatar placeholder */
+        .avatar-placeholder {
+            background: linear-gradient(135deg, #3B82F6, #06B6D4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            color: white;
+        }
+
+    /* ============================================ */
+/* RESPONSIVIDADE PARA CELULARES */
+/* ============================================ */
+
+/* Tablet e celular (telas menores que 768px) */
+@media (max-width: 768px) {
+    /* Ajustar textos da hero section */
+    h1 {
+        font-size: 2.5rem !important;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 1.5rem !important;
+        text-align: center;
+    }
+    
+    /* Centralizar textos */
+    .text-lg, .max-w-lg {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    /* Botões em coluna no celular */
+    .flex.space-x-4 {
+        justify-content: center;
+    }
+    
+    /* Avatar menor no celular */
+    .w-64, .h-64 {
+        width: 180px !important;
+        height: 180px !important;
+    }
+    
+    /* Ajustar timeline (linha do tempo) */
+    .timeline-item {
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+    
+    .timeline-item .w-5\/12 {
+        width: 90% !important;
+        margin-bottom: 1rem;
+    }
+    
+    .absolute.left-1\/2 {
+        display: none;
+    }
+    
+    /* Grid de habilidades */
+    .grid-cols-1.md\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Ferramentas e tecnologias */
+    .grid-cols-2.sm\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1rem;
+    }
+    
+    /* Padding geral */
+    .py-20 {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+    
+    /* Container padding */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    /* Seção de contacto - grid */
+    .grid-cols-1.lg\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Ícones sociais */
+    .flex.space-x-4 {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    /* Menu navegação */
+    .md\:flex.space-x-8 {
+        display: none;
+    }
+}
+
+/* Celulares pequenos (menores que 480px) */
+@media (max-width: 480px) {
+    /* Ajustar ainda mais os textos */
+    h1 {
+        font-size: 2rem !important;
+    }
+    
+    h2 {
+        font-size: 1.25rem !important;
+    }
+    
+    /* Botões menores */
+    .px-6, .py-3 {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    /* Avatar ainda menor */
+    .w-64, .h-64 {
+        width: 150px !important;
+        height: 150px !important;
+    }
+    
+    /* Ferramentas em 2 colunas */
+    .grid-cols-2.sm\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    /* Tamanho dos ícones de ferramentas */
+    .card-hover i {
+        font-size: 2rem !important;
+    }
+    
+    .card-hover span {
+        font-size: 0.75rem;
+    }
+} 
+    footer 
+    {
+        height: 26vh;
+        margin: 0 1rem;
+        background-color: #0f1923;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    footer p {
+  text-align: center;
+  color: #b0bec5;
+}
+</style>
+</head>
+<body class="bg-dark text-slate-200">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-darker/90 backdrop-blur-sm z-50 shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold gradient-text">Bem-vindo!</a>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-slate-200 hover:text-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link active">Início</a>
+                    <a href="#about" class="nav-link">Sobre</a>
+                    <a href="#skills" class="nav-link">Habilidades</a>
+                    <a href="#contact" class="nav-link">Contactos</a>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-2">
+                <a href="#home" class="block py-2 nav-link active">Início</a>
+                <a href="#about" class="block py-2 nav-link">Sobre</a>
+                <a href="#skills" class="block py-2 nav-link">Habilidades</a>
+                <a href="#contact" class="block py-2 nav-link">Contactos</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4"><span class="gradient-text">Celso Bartolomeu</span></h1>
+                <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-slate-300">Engenheiro Informático</h2>
+                <p class="text-lg mb-8 text-slate-400 max-w-lg text-justify">
+                    Apaixonado por tecnologia e soluções inovadoras. Busco transformar problemas complexos em código eficiente e elegante.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#contact" class="px-6 py-3 rounded-full btn-primary font-medium">Contactar</a>
+                    <a href="#about" class="px-6 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary/10 transition">Sobre mim</a>
+                </div>
+                <div class="flex mt-8 space-x-4">
+                    
+                    <a href="https://www.facebook.com/bruno.dobloco" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/_celso.bartolomeu_/" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bartolomeu-celso-9a0ab375/" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/cel-bart" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:celfilly@gmail.com" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <div class="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96">
+                    <div class="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-secondary blur-xl opacity-20"></div>
+                    <img src="assets/imagens/Celso's pic.png" alt="Profile" 
+                         class="relative w-full h-full object-cover rounded-full border-4 border-slate-800 floating">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Sobre <span class="gradient-text">Mim</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                    <div class="relative w-64 h-64">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary to-secondary blur-xl opacity-20"></div>
+                        <div class="relative w-full h-full rounded-2xl border-4 border-slate-800 avatar-placeholder">
+                            <img src="assets/imagens/Celso's pic.png" alt="">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-2/3 md:pl-12">
+                    <h3 class="text-2xl font-bold mb-6">Quem sou eu?</h3>
+                    <p class="text-slate-400 mb-6">
+                        Sou estudante de Engenharia Informática, apaixonado por desenvolvimento de software e tecnologia. 
+                        Estou sempre em busca de aprender novas tecnologias e melhorar minhas habilidades para criar 
+                        soluções que impactem positivamente a vida das pessoas.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <h4 class="font-semibold mb-2">Nome: <span class="text-slate-300">Celso Bartolomeu</span></h4>
+                            <h4 class="font-semibold mb-2">Email: <span class="text-slate-300">celfilly@gmail.com</span></h4>
+                            <h4 class="font-semibold mb-2">Telefone: <span class="text-slate-300">+244 923 774 440</span></h4>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold mb-2">Idade: <span class="text-slate-300">41 anos</span></h4>
+                            <h4 class="font-semibold mb-2">Experiência: <span class="text-slate-300">Estudante / Estagiário</span></h4>
+                            <h4 class="font-semibold mb-2">Endereço: <span class="text-slate-300">Luanda, Angola</span></h4>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                       <a href="assets/Celso's CV.pdf" download class="px-6 py-3 rounded-full btn-primary font-medium inline-block text-center">
+                         <i class="fas fa-download mr-2"></i>Baixar CV </a>
+                        <a href="#contact" class="px-6 py-3 rounded-full border border-primary text-primary font-medium hover:bg-primary/10 transition">Contactar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formação Acadêmica / Trajetória -->
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold mb-8 text-center">Minha <span class="gradient-text">Trajetória</span></h3>
+                
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="absolute left-1/2 h-full w-0.5 bg-slate-700 transform -translate-x-1/2"></div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="order-1 w-5/12 px-4 py-4 bg-slate-800 rounded-lg shadow-lg">
+                            <h4 class="text-lg font-bold mb-2">Engenharia Informática</h4>
+                            <p class="text-sm text-slate-400 mb-2">Instituto Superior Politécnico do Zango • 2023 - Presente</p>
+                            <p class="text-slate-300">
+                                Cursando Engenharia Informática com foco em desenvolvimento de software, algoritmos e estruturas de dados.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                        <div class="order-1 w-5/12 px-4 py-4 bg-slate-800 rounded-lg shadow-lg">
+                            <h4 class="text-lg font-bold mb-2">Técnico de Arquivos e Gestão de Dados de Exploração</h4>
+                            <p class="text-sm text-slate-400 mb-2">Azule Energy • 2026</p>
+                            <p class="text-slate-300">
+                                Experiência de trabalho com arquivos físicos e digitais, Gestão de Dados de poços e Projectos de Interpretação Sísmica no OW/DSG e Petrel. Especialista em Dados Espaciais nas aplicações ArcMap e ArcGIS Pro dando suporte ao departamento de Exploração e Desenvolvimento de Negócios na tomada de decisões criando mapas geodésicos e gerenciados bases de dados organizacionais. 
+                            </p>
+                        </div>
+                        <div class="order-1 w-5/12"></div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full timeline-item">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="order-1 w-5/12 px-4 py-4 bg-slate-800 rounded-lg shadow-lg">
+                            <h4 class="text-lg font-bold mb-2">Cursos Complementares</h4>
+                            <p class="text-sm text-slate-400 mb-2">Plataformas Online • 2023 - Presente</p>
+                            <p class="text-slate-300">
+                                HTML/CSS, JavaScript, Python, Fundamentos de Banco de Dados e Lógica de Programação.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Minhas <span class="gradient-text">Habilidades</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Soft Skills</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">HTML/CSS</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">JavaScript</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">SQL</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">GitHub</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Técnicas </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Trabalho em Equipe</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Comunicação</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Resolução de Problemas</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Aprendizado Contínuo</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools & Technologies -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-8 text-center">Ferramentas & <span class="gradient-text">Tecnologias</span></h3>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fab fa-html5 text-4xl text-orange-500 mb-2"></i>
+                        <span>HTML5</span>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fab fa-css3-alt text-4xl text-blue-500 mb-2"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fab fa-js text-4xl text-yellow-400 mb-2"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fab fa-github text-4xl text-white mb-2"></i>
+                        <span>GitHub</span>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fas fa-database text-4xl text-blue-300 mb-2"></i>
+                        <span>SQL</span>
+                    </div>
+                    <div class="flex flex-col items-center p-6 bg-slate-800 rounded-lg card-hover">
+                        <i class="fas fa-terminal text-4xl text-green-400 mb-2"></i>
+                        <span>VS Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-darker">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Entre em <span class="gradient-text">Contacto</span></h2>
+                <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Informações de Contacto</h3>
+                    <p class="text-slate-400 mb-8">
+                        Sinta-se à vontade para entrar em contacto comigo para qualquer dúvida ou oportunidade.
+                        Estou sempre aberto a discutir novos projetos, ideias criativas ou oportunidades de colaboração.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Endereço</h4>
+                                <p class="text-slate-400">Luanda, Angola</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <p class="text-slate-400">celfilly@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-slate-800 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Telefone</h4>
+                                <p class="text-slate-400">+244 923 774 440</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-bold mb-4">Redes Sociais</h4>
+                        <div class="flex space-x-4">
+
+                        <a href="https://www.facebook.com/bruno.dobloco" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://www.instagram.com/_celso.bartolomeu_/" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/bartolomeu-celso-9a0ab375/" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://github.com/cel-bart" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="mailto:celfilly@gmail.com" target="_blank" class="social-icon text-xl w-10 h-10 flex items-center justify-center rounded-full bg-slate-800 hover:bg-[#1877F2]">
+                        <i class="fas fa-envelope text-xl"></i>
+                    </a>
+                            
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- BOTÃO DO WhatsApp - SEM MENSAGEM AUTOMÁTICA -->
+                <div class="flex flex-col justify-center items-center bg-slate-800/30 rounded-2xl p-8 text-center border border-slate-700">
+                    <div class="w-24 h-24 bg-[#25D366] rounded-full flex items-center justify-center mb-6 shadow-lg">
+                        <i class="fab fa-whatsapp text-5xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fale comigo agora</h3>
+                    <p class="text-slate-400 mb-6">
+                        Clique no botão abaixo para iniciar uma conversa no WhatsApp.
+                    </p>
+                    <a href="https://wa.me/244923774440?text=Olá%2C%20vi%20o%20teu%20Portfólio%2C%20podemos%20falar%3F" 
+   target="_blank"
+   class="inline-flex items-center px-8 py-4 rounded-full bg-[#3B82F6] hover:bg-[#20B859] text-white font-bold text-lg transition-all transform hover:scale-105">
+    Conversar
+</a>
+    
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+      <footer class="bg-dark py-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <p class="text-slate-500 mt-2">© 2026 - Todos os direitos reservados.</p>
+                </div> 
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shadow-lg hidden hover:bg-secondary transition">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+   <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    }
+    
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === '#') return;
+            
+            e.preventDefault();
+            
+            const targetElement = document.querySelector(href);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // Close mobile menu if open
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                
+                // Update active link
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            }
+        });
+    });
+    
+    // Update active link on scroll
+    window.addEventListener('scroll', () => {
+        const scrollPosition = window.scrollY;
+        
+        document.querySelectorAll('section').forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+        
+        // Show/hide back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+        if (backToTopButton) {
+            if (scrollPosition > 300) {
+                backToTopButton.classList.remove('hidden');
+            } else {
+                backToTopButton.classList.add('hidden');
+            }
+        }
+    });
+    
+    // Back to top button
+    const backToTop = document.getElementById('back-to-top');
+    if (backToTop) {
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+    
+    // Animate skill bars on scroll
+    let skillsAnimated = false;
+    
+    const animateSkillBars = () => {
+        if (skillsAnimated) return;
+        
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const skillsSection = document.getElementById('skills');
+        
+        if (skillsSection) {
+            const skillsSectionTop = skillsSection.offsetTop;
+            const windowHeight = window.innerHeight;
+            
+            if (window.scrollY > skillsSectionTop - windowHeight + 200) {
+                skillBars.forEach(bar => {
+                    const width = bar.style.width;
+                    bar.style.width = '0';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 100);
+                });
+                skillsAnimated = true;
+                window.removeEventListener('scroll', animateSkillBars);
+            }
+        }
+    };
+    
+    window.addEventListener('scroll', animateSkillBars);
+    
+    // =============================================
+    // WHATSAPP CONFIGURADO AUTOMATICAMENTE
+    // =============================================
+    const numeroWhatsApp = '244923774440';
+    const mensagemWhatsApp = 'Olá! Vi seu portfólio e gostaria de saber mais sobre seu trabalho. Podemos conversar?';
+    const linkWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensagemWhatsApp)}`;
+    
+    // Aplicar o link a todos os ícones do WhatsApp
+    document.querySelectorAll('.social-icon').forEach(icon => {
+        if (icon.querySelector('.fa-whatsapp')) {
+            icon.href = linkWhatsApp;
+            icon.target = '_blank';
+        }
+    });
+    
+    // Também aplicar no rodapé
+    document.querySelectorAll('footer a').forEach(link => {
+        if (link.querySelector('.fa-whatsapp')) {
+            link.href = linkWhatsApp;
+            link.target = '_blank';
+        }
+    });
+    
+    // Se houver algum link específico do WhatsApp fora dos padrões
+    document.querySelectorAll('a[href*="whatsapp"]').forEach(link => {
+        if (!link.href.includes('wa.me/244923774440')) {
+            link.href = linkWhatsApp;
+            link.target = '_blank';
+        }
+    });
+</script>
+
+</body>
+</html>
